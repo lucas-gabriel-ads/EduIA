@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduIA — Assistente de Aprendizagem Adaptativa</title>
+  <meta name="description" content="Sistema de IA que transforma textos de matérias em resumos acessíveis e quizzes interativos para escolas públicas." />
+  <meta name="keywords" content="educação, inteligência artificial, escola pública, quiz, aprendizagem" />
+  <meta name="author" content="Projeto de Extensão — IA para Devs" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PARTÍCULAS DE FUNDO
+  ═══════════════════════════════════════════════════════ -->
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-inner container">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">🎓</div>
+        <div class="logo-text">
+          <span class="logo-name">Edu<span class="gradient-text">IA</span></span>
+          <span class="logo-sub">Assistente Adaptativo</span>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Projeto de Extensão · IA para Devs
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════ -->
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <div class="hero-tag" aria-label="Inteligência Artificial Generativa">
+        <span class="tag-icon" aria-hidden="true">✨</span>
+        Powered by Google Gemini
+      </div>
+      <h1 id="hero-title" class="hero-title">
+        Materiais de estudo<br />
+        <span class="gradient-text">personalizados em segundos</span>
+      </h1>
+      <p class="hero-description">
+        Cole o texto da matéria e a IA gera automaticamente um resumo em
+        <strong>linguagem acessível</strong> e um <strong>quiz interativo</strong> 
+        de fixação — feito para apoiar professores e alunos de escolas públicas.
+      </p>
+      <div class="hero-stats" role="list" aria-label="Benefícios do sistema">
+        <div class="stat" role="listitem">
+          <span class="stat-icon" aria-hidden="true">⚡</span>
+          <span>Geração em &lt;10s</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-icon" aria-hidden="true">📖</span>
+          <span>Linguagem simplificada</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-icon" aria-hidden="true">🧩</span>
+          <span>5 perguntas com feedback</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-card visual-card--1">
+        <div class="vc-label">Resumo Gerado</div>
+        <div class="vc-lines">
+          <div class="vc-line" style="width:90%"></div>
+          <div class="vc-line" style="width:75%"></div>
+          <div class="vc-line" style="width:85%"></div>
+          <div class="vc-line" style="width:60%"></div>
+        </div>
+      </div>
+      <div class="visual-card visual-card--2">
+        <div class="vc-label">Quiz · Pergunta 3/5</div>
+        <div class="vc-question">Qual é a função da mitocôndria?</div>
+        <div class="vc-options">
+          <div class="vc-opt vc-opt--correct">✓ Produzir energia celular</div>
+          <div class="vc-opt">Armazenar DNA</div>
+          <div class="vc-opt">Fazer a fotossíntese</div>
+        </div>
+      </div>
+      <div class="visual-card visual-card--3">
+        <div class="vc-score">
+          <span class="score-num">5</span>
+          <span class="score-label">de 5 acertos!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FORMULÁRIO PRINCIPAL
+  ═══════════════════════════════════════════════════════ -->
+  <main class="main container" id="gerar">
+
+    <section class="form-section" aria-labelledby="form-title">
+      <div class="section-header">
+        <h2 id="form-title" class="section-title">
+          <span class="section-num" aria-hidden="true">01</span>
+          Cole o conteúdo da matéria
+        </h2>
+        <p class="section-desc">
+          Texto de apostilas, livros didáticos, slides ou qualquer material de estudo.
+        </p>
+      </div>
+
+      <form id="form-gerar" novalidate aria-label="Formulário de geração de material">
+        <!-- Seletor de nível -->
+        <div class="field-group">
+          <label class="field-label" for="select-nivel">
+            <span class="label-icon" aria-hidden="true">🎯</span>
+            Nível de Ensino dos Alunos
+          </label>
+          <div class="select-wrapper">
+            <select id="select-nivel" name="nivel" required aria-required="true">
+              <option value="fundamental1">📚 Ensino Fundamental I — 1º ao 5º ano</option>
+              <option value="fundamental2" selected>📗 Ensino Fundamental II — 6º ao 9º ano</option>
+              <option value="medio">🎓 Ensino Médio</option>
+            </select>
+            <span class="select-arrow" aria-hidden="true">▾</span>
+          </div>
+        </div>
+
+        <!-- Área de texto -->
+        <div class="field-group">
+          <label class="field-label" for="textarea-conteudo">
+            <span class="label-icon" aria-hidden="true">📝</span>
+            Texto da Matéria
+            <span class="char-counter" id="char-counter" aria-live="polite">0 caracteres</span>
+          </label>
+          <div class="textarea-wrapper">
+            <textarea
+              id="textarea-conteudo"
+              name="conteudo"
+              placeholder="Cole aqui o texto completo da matéria, trecho do livro didático, anotações de aula..."
+              rows="10"
+              required
+              aria-required="true"
+              aria-describedby="char-counter textarea-hint"
+              minlength="30"
+            ></textarea>
+            <div class="textarea-glow" aria-hidden="true"></div>
+          </div>
+          <p class="field-hint" id="textarea-hint">
+            💡 Quanto mais completo o texto, melhor a qualidade do resumo e das perguntas.
+          </p>
+        </div>
+
+        <!-- Botão de ação -->
+        <button type="submit" id="btn-gerar" class="btn-primary" aria-label="Gerar resumo e quiz com IA">
+          <span class="btn-icon" aria-hidden="true">🚀</span>
+          <span class="btn-text">Gerar Material com IA</span>
+          <span class="btn-shine" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         LOADING STATE
+    ═══════════════════════════════════════════════════════ -->
+    <section
+      id="loading-section"
+      class="loading-section hidden"
+      role="status"
+      aria-live="polite"
+      aria-label="Gerando material..."
+    >
+      <div class="loading-orb" aria-hidden="true">
+        <div class="orb-ring orb-ring--1"></div>
+        <div class="orb-ring orb-ring--2"></div>
+        <div class="orb-ring orb-ring--3"></div>
+        <span class="orb-icon">🤖</span>
+      </div>
+      <h2 class="loading-title">A IA está trabalhando...</h2>
+      <div class="loading-steps" id="loading-steps" aria-label="Etapas do processamento">
+        <div class="lstep" id="lstep-1">
+          <span class="lstep-icon" aria-hidden="true">📖</span>
+          <span>Analisando o conteúdo</span>
+          <span class="lstep-status" aria-hidden="true"></span>
+        </div>
+        <div class="lstep" id="lstep-2">
+          <span class="lstep-icon" aria-hidden="true">✍️</span>
+          <span>Criando resumo acessível</span>
+          <span class="lstep-status" aria-hidden="true"></span>
+        </div>
+        <div class="lstep" id="lstep-3">
+          <span class="lstep-icon" aria-hidden="true">🧩</span>
+          <span>Gerando quiz de fixação</span>
+          <span class="lstep-status" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         RESULTADO
+    ═══════════════════════════════════════════════════════ -->
+    <section
+      id="resultado-section"
+      class="resultado-section hidden"
+      aria-labelledby="resultado-title"
+    >
+      <div class="resultado-header">
+        <h2 id="resultado-title" class="section-title">
+          <span class="section-num" aria-hidden="true">02</span>
+          Material Gerado pela IA
+        </h2>
+        <button id="btn-novo" class="btn-outline" aria-label="Gerar novo material">
+          <span aria-hidden="true">↩</span> Novo Material
+        </button>
+      </div>
+
+      <!-- Card: Resumo -->
+      <article class="result-card" id="card-resumo" aria-labelledby="resumo-heading">
+        <header class="card-header">
+          <div class="card-icon" aria-hidden="true">📖</div>
+          <div>
+            <h3 id="resumo-heading" class="card-title">Resumo em Linguagem Simples</h3>
+            <p class="card-subtitle">Adaptado para facilitar a compreensão de todos os alunos</p>
+          </div>
+          <button
+            class="btn-copy"
+            id="btn-copy-resumo"
+            aria-label="Copiar resumo"
+            title="Copiar resumo"
+            data-target="resumo-content"
+          >
+            <span aria-hidden="true">📋</span>
+          </button>
+        </header>
+        <div id="resumo-content" class="resumo-body" role="region" aria-label="Conteúdo do resumo"></div>
+      </article>
+
+      <!-- Card: Quiz -->
+      <article class="result-card" id="card-quiz" aria-labelledby="quiz-heading">
+        <header class="card-header">
+          <div class="card-icon" aria-hidden="true">🧩</div>
+          <div>
+            <h3 id="quiz-heading" class="card-title">Quiz de Fixação</h3>
+            <p class="card-subtitle">Clique nas alternativas para ver se acertou!</p>
+          </div>
+          <div class="quiz-score-badge" id="quiz-score-badge" aria-live="polite" aria-label="Pontuação do quiz"></div>
+        </header>
+        <div id="quiz-content" class="quiz-body" role="list" aria-label="Perguntas do quiz"></div>
+        <footer class="quiz-footer hidden" id="quiz-footer">
+          <div class="quiz-result-msg" id="quiz-result-msg" role="alert" aria-live="assertive"></div>
+          <button class="btn-outline" id="btn-refazer" aria-label="Refazer quiz">
+            <span aria-hidden="true">🔄</span> Refazer Quiz
+          </button>
+        </footer>
+      </article>
+
+      <!-- Rodapé de impacto -->
+      <div class="impact-banner" role="complementary" aria-label="Informação sobre impacto social">
+        <span class="impact-icon" aria-hidden="true">🌱</span>
+        <div class="impact-text">
+          <strong>Impacto Sociocomunitário</strong>
+          <span>Este material foi gerado para democratizar o acesso à educação de qualidade nas escolas públicas brasileiras.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ERRO
+    ═══════════════════════════════════════════════════════ -->
+    <div
+      id="error-banner"
+      class="error-banner hidden"
+      role="alert"
+      aria-live="assertive"
+      aria-label="Mensagem de erro"
+    >
+      <span class="error-icon" aria-hidden="true">⚠️</span>
+      <span id="error-message"></span>
+      <button class="error-close" id="btn-close-error" aria-label="Fechar mensagem de erro">✕</button>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SOBRE O PROJETO
+  ═══════════════════════════════════════════════════════ -->
+  <section class="about container" aria-labelledby="about-title">
+    <h2 id="about-title" class="section-title">
+      <span class="section-num" aria-hidden="true">03</span>
+      Sobre o Projeto
+    </h2>
+    <div class="about-grid" role="list">
+      <div class="about-card" role="listitem">
+        <div class="about-card-icon" aria-hidden="true">👩‍🏫</div>
+        <h3>Público-Alvo</h3>
+        <p>Professores e alunos do ensino fundamental e médio de <strong>escolas públicas brasileiras</strong>, com foco em turmas heterogêneas e estudantes com diferentes ritmos de aprendizado.</p>
+      </div>
+      <div class="about-card" role="listitem">
+        <div class="about-card-icon" aria-hidden="true">🎯</div>
+        <h3>Problema Resolvido</h3>
+        <p>Professores sobrecarregados têm dificuldade de criar materiais personalizados. A IA <strong>automatiza esse processo</strong>, gerando resumos acessíveis e quizzes pedagógicos em segundos.</p>
+      </div>
+      <div class="about-card" role="listitem">
+        <div class="about-card-icon" aria-hidden="true">🌱</div>
+        <h3>Impacto Social</h3>
+        <p>Democratiza o acesso a <strong>materiais de estudo de qualidade</strong>, auxiliando na redução da evasão escolar e promovendo a inclusão educacional nas comunidades mais vulneráveis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>
+        <strong>EduIA</strong> · Projeto de Extensão — IA para Devs
+      </p>
+      <p class="footer-sub">
+        Powered by <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" aria-label="Google Gemini (abre em nova aba)">Google Gemini</a>
+        · Feito para impactar a educação pública brasileira 🇧🇷
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS principal -->
+  <script src="app.js"></script>
+</body>
+</html>

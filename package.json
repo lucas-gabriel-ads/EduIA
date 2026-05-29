@@ -1,0 +1,19 @@
+{
+  "name": "assistente-aprendizagem-adaptativa",
+  "version": "1.0.0",
+  "description": "Assistente de Aprendizagem Adaptativa para Escolas Públicas — Projeto de Extensão IA para Devs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "keywords": ["educação", "ia", "escola-pública", "gemini", "quiz"],
+  "author": "Projeto de Extensão — IA para Devs",
+  "license": "MIT"
+}
