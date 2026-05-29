@@ -98,7 +98,7 @@ IA/
 ## 🛠️ Tecnologias Utilizadas
 
 - **Backend**: Node.js + Express
-- **IA**: Google Gemini 1.5 Flash (`@google/generative-ai`)
+- **IA**: Google Gemini 2.0 Flash (`@google/generative-ai`)
 - **Frontend**: HTML5 + CSS3 + JavaScript (Vanilla)
 - **Design**: Dark mode, Glassmorphism, Google Fonts (Inter + Outfit)
 
@@ -112,4 +112,4 @@ IA/
 
 ---
 
-*Projeto de Extensão — IA para Devs · 2025*
+*Projeto de Extensão — IA para Devs · 2026*
